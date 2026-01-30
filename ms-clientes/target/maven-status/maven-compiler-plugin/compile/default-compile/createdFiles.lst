@@ -1,0 +1,17 @@
+com\api\clientes\exception\ApiError.class
+com\api\clientes\repository\ClienteRepository.class
+com\api\clientes\domain\Cliente.class
+com\api\clientes\messaging\ClienteEventPublisher.class
+com\api\clientes\util\Constants.class
+com\api\clientes\api\dto\ClienteRequest.class
+com\api\clientes\service\ClienteService.class
+com\api\clientes\exception\GlobalExceptionHandler.class
+com\api\clientes\exception\ConflictException.class
+com\api\clientes\exception\NotFoundException.class
+com\api\clientes\messaging\RabbitConfig.class
+com\api\clientes\api\ClienteController.class
+com\api\clientes\messaging\ClienteEvent.class
+com\api\clientes\messaging\RabbitJsonConfig.class
+com\api\clientes\domain\Persona.class
+com\api\clientes\api\dto\ClienteResponse.class
+com\api\clientes\MsClientesApplication.class

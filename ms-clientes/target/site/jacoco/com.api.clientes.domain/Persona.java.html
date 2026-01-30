@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Persona.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-clientes</a> &gt; <a href="index.source.html" class="el_package">com.api.clientes.domain</a> &gt; <span class="el_source">Persona.java</span></div><h1>Persona.java</h1><pre class="source lang-java linenums">package com.api.clientes.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+@MappedSuperclass
+public abstract class Persona {
+
+  @NotBlank
+  @Column(nullable = false, length = 120)
+  private String nombre;
+
+  @NotBlank
+  @Column(nullable = false, length = 20)
+  private String genero;
+
+  @NotNull
+  @Min(0)
+  @Column(nullable = false)
+  private Integer edad;
+
+  @NotBlank
+  @Column(nullable = false, unique = true, length = 40)
+  private String identificacion;
+
+  @NotBlank
+  @Column(nullable = false, length = 200)
+  private String direccion;
+
+  @NotBlank
+  @Column(nullable = false, length = 40)
+  private String telefono;
+
+<span class="nc" id="L37">  protected Persona() {}</span>
+
+<span class="fc" id="L39">  protected Persona(String nombre, String genero, Integer edad, String identificacion, String direccion, String telefono) {</span>
+<span class="fc" id="L40">    this.nombre = nombre;</span>
+<span class="fc" id="L41">    this.genero = genero;</span>
+<span class="fc" id="L42">    this.edad = edad;</span>
+<span class="fc" id="L43">    this.identificacion = identificacion;</span>
+<span class="fc" id="L44">    this.direccion = direccion;</span>
+<span class="fc" id="L45">    this.telefono = telefono;</span>
+<span class="fc" id="L46">  }</span>
+
+<span class="fc" id="L48">  public String getNombre() { return nombre; }</span>
+<span class="nc" id="L49">  public void setNombre(String nombre) { this.nombre = nombre; }</span>
+
+<span class="fc" id="L51">  public String getGenero() { return genero; }</span>
+<span class="nc" id="L52">  public void setGenero(String genero) { this.genero = genero; }</span>
+
+<span class="fc" id="L54">  public Integer getEdad() { return edad; }</span>
+<span class="nc" id="L55">  public void setEdad(Integer edad) { this.edad = edad; }</span>
+
+<span class="fc" id="L57">  public String getIdentificacion() { return identificacion; }</span>
+<span class="nc" id="L58">  public void setIdentificacion(String identificacion) { this.identificacion = identificacion; }</span>
+
+<span class="fc" id="L60">  public String getDireccion() { return direccion; }</span>
+<span class="nc" id="L61">  public void setDireccion(String direccion) { this.direccion = direccion; }</span>
+
+<span class="fc" id="L63">  public String getTelefono() { return telefono; }</span>
+<span class="nc" id="L64">  public void setTelefono(String telefono) { this.telefono = telefono; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+ms-clientes,com.api.clientes.api,ClienteController,29,56,0,0,6,23,4,4,4,4
+ms-clientes,com.api.clientes.domain,Persona,27,39,0,0,7,14,7,7,7,7
+ms-clientes,com.api.clientes.domain,Cliente,70,40,14,4,13,8,14,5,6,4
+ms-clientes,com.api.clientes.service,ClienteService,121,0,0,0,29,0,8,0,8,0
