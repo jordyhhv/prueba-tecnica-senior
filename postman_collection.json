@@ -1,0 +1,766 @@
+{
+  "info": {
+    "_postman_id": "73c79c50-838a-4026-b329-4db94518ed58",
+    "name": "PruebaTecnica-Senior",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14837130"
+  },
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "ms-clientes - crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Sergio Hernandez\",\r\n    \"genero\": \"M\",\r\n    \"edad\": 30,\r\n    \"identificacion\": \"1012376326\",\r\n    \"direccion\": \"calle falsa 123\",\r\n    \"telefono\": \"3102791084\",\r\n    \"contrasena\": \"Sergio27$\",\r\n    \"estado\": true\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-clientes - crear cliente",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombre\": \"Sergio Hernandez\",\r\n    \"genero\": \"M\",\r\n    \"edad\": 30,\r\n    \"identificacion\": \"1012376326\",\r\n    \"direccion\": \"calle falsa 123\",\r\n    \"telefono\": \"3102791084\",\r\n    \"contrasena\": \"Sergio27$\",\r\n    \"estado\": true\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8081/api/clientes",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:40:41 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"clienteId\": \"01dfe114-35aa-407d-8939-fd38a883c6ce\",\n    \"nombre\": \"Sergio Hernandez\",\n    \"genero\": \"M\",\n    \"edad\": 30,\n    \"identificacion\": \"1012376326\",\n    \"direccion\": \"calle falsa 123\",\n    \"telefono\": \"3102791084\",\n    \"estado\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "ms-clientes - actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Sergio Hernandez\",\r\n    \"genero\": \"M\",\r\n    \"edad\": 31,\r\n    \"identificacion\": \"1012376326\",\r\n    \"direccion\": \"calle falsa 123\",\r\n    \"telefono\": \"3102791084\",\r\n    \"contrasena\": \"Sergio27$\",\r\n    \"estado\": true\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/clientes/01dfe114-35aa-407d-8939-fd38a883c6ce",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes",
+                "01dfe114-35aa-407d-8939-fd38a883c6ce"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-clientes - actualizar",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nombre\": \"Sergio Hernandez\",\r\n    \"genero\": \"M\",\r\n    \"edad\": 31,\r\n    \"identificacion\": \"1012376326\",\r\n    \"direccion\": \"calle falsa 123\",\r\n    \"telefono\": \"3102791084\",\r\n    \"contrasena\": \"Sergio27$\",\r\n    \"estado\": true\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8081/api/clientes/01dfe114-35aa-407d-8939-fd38a883c6ce",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "clientes",
+                    "01dfe114-35aa-407d-8939-fd38a883c6ce"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:43:04 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"clienteId\": \"01dfe114-35aa-407d-8939-fd38a883c6ce\",\n    \"nombre\": \"Sergio Hernandez\",\n    \"genero\": \"M\",\n    \"edad\": 31,\n    \"identificacion\": \"1012376326\",\n    \"direccion\": \"calle falsa 123\",\n    \"telefono\": \"3102791084\",\n    \"estado\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "ms-clientes-consultar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/clientes/e4e92b5c-194a-41f0-8762-ddfd3d440969",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes",
+                "e4e92b5c-194a-41f0-8762-ddfd3d440969"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-clientes-consultar",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8081/api/clientes/e4e92b5c-194a-41f0-8762-ddfd3d440969",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "clientes",
+                    "e4e92b5c-194a-41f0-8762-ddfd3d440969"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:37:44 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"clienteId\": \"e4e92b5c-194a-41f0-8762-ddfd3d440969\",\n    \"nombre\": \"Thomas Hernandez\",\n    \"genero\": \"M\",\n    \"edad\": 32,\n    \"identificacion\": \"1070967118\",\n    \"direccion\": \"calle falsa 123\",\n    \"telefono\": \"3102791084\",\n    \"estado\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "ms-clientes-eliminar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/clientes/6912e400-776d-42b3-bd6e-745b9f2161ef",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes",
+                "6912e400-776d-42b3-bd6e-745b9f2161ef"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "ms-cuentas - crear cuenta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"numeroCuenta\": \"478761\",\r\n    \"tipoCuenta\": \"CORRIENTE\",\r\n    \"saldoInicial\": 20000,\r\n    \"estado\": true,\r\n    \"clienteId\": \"c813767e-ed2b-4567-a1e0-18008cc55d91\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-cuentas - crear cuenta",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"numeroCuenta\": \"478761\",\r\n    \"tipoCuenta\": \"CORRIENTE\",\r\n    \"saldoInicial\": 20000,\r\n    \"estado\": true,\r\n    \"clienteId\": \"c813767e-ed2b-4567-a1e0-18008cc55d91\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8082/api/cuentas",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "api",
+                    "cuentas"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:40:00 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"numeroCuenta\": \"478761\",\n    \"tipoCuenta\": \"CORRIENTE\",\n    \"saldoInicial\": 20000,\n    \"saldoActual\": 20000,\n    \"estado\": true,\n    \"clienteId\": \"c813767e-ed2b-4567-a1e0-18008cc55d91\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "ms-cuentas - modificar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"numeroCuenta\": \"478758\",\r\n    \"tipoCuenta\": \"AHORRO\",\r\n    \"saldoInicial\": 2000,\r\n    \"estado\": true,\r\n    \"clienteId\": \"e4e92b5c-194a-41f0-8762-ddfd3d440969\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas/478758",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas",
+                "478758"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-cuentas - modificar",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"numeroCuenta\": \"478758\",\r\n    \"tipoCuenta\": \"AHORRO\",\r\n    \"saldoInicial\": 2000,\r\n    \"estado\": false,\r\n    \"clienteId\": \"e4e92b5c-194a-41f0-8762-ddfd3d440969\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8082/api/cuentas/478758",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "api",
+                    "cuentas",
+                    "478758"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:37:26 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"numeroCuenta\": \"478758\",\n    \"tipoCuenta\": \"AHORRO\",\n    \"saldoInicial\": 2000,\n    \"saldoActual\": 0,\n    \"estado\": false,\n    \"clienteId\": \"e4e92b5c-194a-41f0-8762-ddfd3d440969\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "ms-cuentas - consulta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-cuentas - consulta",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:8082/api/cuentas",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "api",
+                    "cuentas"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:31:53 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"numeroCuenta\": \"478759\",\n        \"tipoCuenta\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"saldoActual\": 1,\n        \"estado\": true,\n        \"clienteId\": \"e4e92b5c-194a-41f0-8762-ddfd3d440969\"\n    },\n    {\n        \"numeroCuenta\": \"478758\",\n        \"tipoCuenta\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"saldoActual\": 0,\n        \"estado\": true,\n        \"clienteId\": \"e4e92b5c-194a-41f0-8762-ddfd3d440969\"\n    },\n    {\n        \"numeroCuenta\": \"478760\",\n        \"tipoCuenta\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"saldoActual\": 20000,\n        \"estado\": true,\n        \"clienteId\": \"c813767e-ed2b-4567-a1e0-18008cc55d91\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "ms-cuentas - registrar movimiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fecha\": \"2026-01-29\",\r\n    \"tipoMovimiento\": \"de\",\r\n    \"valor\": 20000,\r\n    \"numeroCuenta\": \"478758\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-cuentas - registrar movimiento",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"fecha\": \"2026-01-29\",\r\n    \"tipoMovimiento\": \"DEPOSITO\",\r\n    \"valor\": 20000,\r\n    \"numeroCuenta\": \"478758\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8082/api/movimientos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "api",
+                    "movimientos"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:39:06 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"movimientoId\": \"c79c16e1-24da-49a7-afdd-0e6657fca08a\",\n    \"fecha\": \"2026-01-29\",\n    \"tipoMovimiento\": \"DEPOSITO\",\n    \"valor\": 20000,\n    \"saldo\": 20000,\n    \"numeroCuenta\": \"478758\"\n}"
+            },
+            {
+              "name": "ms-cuentas - registrar movimiento",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"fecha\": \"2026-01-29\",\r\n    \"tipoMovimiento\": \"RETIRO\",\r\n    \"valor\": 20000,\r\n    \"numeroCuenta\": \"478758\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8082/api/movimientos",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "api",
+                    "movimientos"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:39:33 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"timestamp\": \"2026-01-30T22:39:33.940481137Z\",\n    \"status\": 409,\n    \"error\": \"CONFLICT\",\n    \"message\": \"Saldo no disponible\",\n    \"path\": \"/api/movimientos\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "ms-cuentas - reporte",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/reportes?clienteId=e4e92b5c-194a-41f0-8762-ddfd3d440969&fechaDesde=2026-01-01&fechaHasta=2026-01-31",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "e4e92b5c-194a-41f0-8762-ddfd3d440969"
+                },
+                {
+                  "key": "fechaDesde",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "fechaHasta",
+                  "value": "2026-01-31"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "ms-cuentas - reporte",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8082/api/reportes?clienteId=e4e92b5c-194a-41f0-8762-ddfd3d440969&fechaDesde=2026-01-01&fechaHasta=2026-01-31",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8082",
+                  "path": [
+                    "api",
+                    "reportes"
+                  ],
+                  "query": [
+                    {
+                      "key": "clienteId",
+                      "value": "e4e92b5c-194a-41f0-8762-ddfd3d440969"
+                    },
+                    {
+                      "key": "fechaDesde",
+                      "value": "2026-01-01"
+                    },
+                    {
+                      "key": "fechaHasta",
+                      "value": "2026-01-31"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 30 Jan 2026 22:38:03 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2,\n        \"saldoDisponible\": 1998\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2200,\n        \"saldoDisponible\": -2200\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2200,\n        \"saldoDisponible\": 0\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 200,\n        \"saldoDisponible\": 2000\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 20000,\n        \"saldoDisponible\": -18002\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 18002,\n        \"saldoDisponible\": 0\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2000,\n        \"saldoDisponible\": 0\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2000,\n        \"saldoDisponible\": 2000\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2200,\n        \"saldoDisponible\": 2200\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 100,\n        \"saldoDisponible\": 2100\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 100,\n        \"saldoDisponible\": 2200\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478758\",\n        \"tipo\": \"AHORRO\",\n        \"saldoInicial\": 2000,\n        \"estado\": true,\n        \"movimiento\": 2200,\n        \"saldoDisponible\": 0\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 20000,\n        \"saldoDisponible\": 23600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 2000,\n        \"saldoDisponible\": 41600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 1600,\n        \"saldoDisponible\": 0\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 20000,\n        \"saldoDisponible\": 43600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 21200,\n        \"saldoDisponible\": 63600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 1601,\n        \"saldoDisponible\": 1\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 40000,\n        \"saldoDisponible\": 3600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 20000,\n        \"saldoDisponible\": -36400\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 40000,\n        \"saldoDisponible\": 1600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 20000,\n        \"saldoDisponible\": -16400\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 1600,\n        \"saldoDisponible\": -1600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 20000,\n        \"saldoDisponible\": 3600\n    },\n    {\n        \"fecha\": \"2026-01-29\",\n        \"cliente\": \"Thomas Hernandez\",\n        \"numeroCuenta\": \"478759\",\n        \"tipo\": \"CORRIENTE\",\n        \"saldoInicial\": 20000,\n        \"estado\": true,\n        \"movimiento\": 40000,\n        \"saldoDisponible\": 43600\n    }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

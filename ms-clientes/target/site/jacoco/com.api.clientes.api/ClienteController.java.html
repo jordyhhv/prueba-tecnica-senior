@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-clientes</a> &gt; <a href="index.source.html" class="el_package">com.api.clientes.api</a> &gt; <span class="el_source">ClienteController.java</span></div><h1>ClienteController.java</h1><pre class="source lang-java linenums">package com.api.clientes.api;
+
+import com.api.clientes.api.dto.ClienteRequest;
+import com.api.clientes.api.dto.ClienteResponse;
+import com.api.clientes.domain.Cliente;
+import com.api.clientes.service.ClienteService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/clientes&quot;)
+public class ClienteController {
+
+  private final ClienteService service;
+
+<span class="fc" id="L20">  public ClienteController(ClienteService service) {</span>
+<span class="fc" id="L21">    this.service = service;</span>
+<span class="fc" id="L22">  }</span>
+
+  @PostMapping
+  @ResponseStatus(HttpStatus.CREATED)
+  public ClienteResponse create(@Valid @RequestBody ClienteRequest req) {
+<span class="fc" id="L27">    Cliente saved = service.create(toEntity(req));</span>
+<span class="fc" id="L28">    return toResponse(saved);</span>
+  }
+
+  @GetMapping(&quot;/{id}&quot;)
+  public ClienteResponse get(@PathVariable UUID id) {
+<span class="nc" id="L33">    return toResponse(service.get(id));</span>
+  }
+
+  @GetMapping
+  public List&lt;ClienteResponse&gt; list() {
+<span class="nc" id="L38">    return service.list().stream().map(ClienteController::toResponse).toList();</span>
+  }
+
+  @PutMapping(&quot;/{id}&quot;)
+  public ClienteResponse update(@PathVariable UUID id, @Valid @RequestBody ClienteRequest req) {
+<span class="nc" id="L43">    Cliente updated = service.update(id, toEntity(req));</span>
+<span class="nc" id="L44">    return toResponse(updated);</span>
+  }
+
+  @DeleteMapping(&quot;/{id}&quot;)
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void delete(@PathVariable UUID id) {
+<span class="nc" id="L50">    service.delete(id);</span>
+<span class="nc" id="L51">  }</span>
+
+  private static Cliente toEntity(ClienteRequest r) {
+<span class="fc" id="L54">    return new Cliente(</span>
+        null,
+<span class="fc" id="L56">        r.nombre(),</span>
+<span class="fc" id="L57">        r.genero(),</span>
+<span class="fc" id="L58">        r.edad(),</span>
+<span class="fc" id="L59">        r.identificacion(),</span>
+<span class="fc" id="L60">        r.direccion(),</span>
+<span class="fc" id="L61">        r.telefono(),</span>
+<span class="fc" id="L62">        r.contrasena(),</span>
+<span class="fc" id="L63">        r.estado()</span>
+    );
+  }
+
+  private static ClienteResponse toResponse(Cliente c) {
+<span class="fc" id="L68">    return new ClienteResponse(</span>
+<span class="fc" id="L69">        c.getClienteId(),</span>
+<span class="fc" id="L70">        c.getNombre(),</span>
+<span class="fc" id="L71">        c.getGenero(),</span>
+<span class="fc" id="L72">        c.getEdad(),</span>
+<span class="fc" id="L73">        c.getIdentificacion(),</span>
+<span class="fc" id="L74">        c.getDireccion(),</span>
+<span class="fc" id="L75">        c.getTelefono(),</span>
+<span class="fc" id="L76">        c.getEstado()</span>
+    );
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

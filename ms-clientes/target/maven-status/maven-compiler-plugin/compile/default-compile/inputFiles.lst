@@ -1,0 +1,17 @@
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\messaging\ClienteEvent.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\exception\ApiError.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\api\ClienteController.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\messaging\ClienteEventPublisher.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\exception\NotFoundException.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\api\dto\ClienteRequest.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\exception\ConflictException.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\MsClientesApplication.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\domain\Persona.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\messaging\RabbitJsonConfig.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\util\Constants.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\domain\Cliente.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\messaging\RabbitConfig.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\api\dto\ClienteResponse.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\repository\ClienteRepository.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\exception\GlobalExceptionHandler.java
+C:\Users\apolo\OneDrive\Documentos\3_Cursos\SpringBoot\prueba-tecnica-senior\ms-clientes\src\main\java\com\api\clientes\service\ClienteService.java

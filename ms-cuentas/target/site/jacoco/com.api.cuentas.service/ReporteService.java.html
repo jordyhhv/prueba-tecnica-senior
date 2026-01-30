@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReporteService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-cuentas</a> &gt; <a href="index.source.html" class="el_package">com.api.cuentas.service</a> &gt; <span class="el_source">ReporteService.java</span></div><h1>ReporteService.java</h1><pre class="source lang-java linenums">package com.api.cuentas.service;
+
+import com.api.cuentas.api.dto.ReporteItem;
+import com.api.cuentas.domain.ClienteRef;
+import com.api.cuentas.domain.Cuenta;
+import com.api.cuentas.domain.Movimiento;
+import com.api.cuentas.exception.NotFoundException;
+import com.api.cuentas.repository.ClienteRefRepository;
+import com.api.cuentas.repository.CuentaRepository;
+import com.api.cuentas.repository.MovimientoRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class ReporteService {
+
+  private final ClienteRefRepository clienteRepo;
+  private final CuentaRepository cuentaRepo;
+  private final MovimientoRepository movRepo;
+
+<span class="fc" id="L25">  public ReporteService(ClienteRefRepository clienteRepo, CuentaRepository cuentaRepo, MovimientoRepository movRepo) {</span>
+<span class="fc" id="L26">    this.clienteRepo = clienteRepo;</span>
+<span class="fc" id="L27">    this.cuentaRepo = cuentaRepo;</span>
+<span class="fc" id="L28">    this.movRepo = movRepo;</span>
+<span class="fc" id="L29">  }</span>
+
+  public List&lt;ReporteItem&gt; estadoCuenta(UUID clienteId, LocalDate desde, LocalDate hasta) {
+<span class="nc" id="L32">    ClienteRef cliente = clienteRepo.findById(clienteId).orElseThrow(() -&gt; new NotFoundException(&quot;Cliente no existe en ms-cuentas (clienteId=&quot; + clienteId + &quot;)&quot;));</span>
+<span class="nc" id="L33">    List&lt;Cuenta&gt; cuentas = cuentaRepo.findByClienteId(clienteId);</span>
+
+<span class="nc" id="L35">    List&lt;ReporteItem&gt; items = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">    for (Cuenta c : cuentas) {</span>
+<span class="nc" id="L37">      List&lt;Movimiento&gt; movs = movRepo.findByNumeroCuentaAndFechaBetweenOrderByFechaAscMovimientoIdAsc(c.getNumeroCuenta(), desde, hasta);</span>
+<span class="nc bnc" id="L38" title="All 2 branches missed.">      for (Movimiento m : movs) {</span>
+<span class="nc" id="L39">        items.add(new ReporteItem(</span>
+<span class="nc" id="L40">            m.getFecha(),</span>
+<span class="nc" id="L41">            cliente.getNombre(),</span>
+<span class="nc" id="L42">            c.getNumeroCuenta(),</span>
+<span class="nc" id="L43">            c.getTipoCuenta().name(),</span>
+<span class="nc" id="L44">            c.getSaldoInicial(),</span>
+<span class="nc" id="L45">            c.getEstado(),</span>
+<span class="nc" id="L46">            m.getValor(),</span>
+<span class="nc" id="L47">            m.getSaldo()</span>
+        ));
+<span class="nc" id="L49">      }</span>
+      // si no hay movimientos, igual devolvemos una línea de resumen de cuenta
+<span class="nc bnc" id="L51" title="All 2 branches missed.">      if (movs.isEmpty()) {</span>
+<span class="nc" id="L52">        items.add(new ReporteItem(</span>
+            desde,
+<span class="nc" id="L54">            cliente.getNombre(),</span>
+<span class="nc" id="L55">            c.getNumeroCuenta(),</span>
+<span class="nc" id="L56">            c.getTipoCuenta().name(),</span>
+<span class="nc" id="L57">            c.getSaldoInicial(),</span>
+<span class="nc" id="L58">            c.getEstado(),</span>
+            null,
+<span class="nc" id="L60">            c.getSaldoActual()</span>
+        ));
+      }
+<span class="nc" id="L63">    }</span>
+<span class="nc" id="L64">    return items;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

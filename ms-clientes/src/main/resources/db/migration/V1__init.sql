@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS clientes (
+  cliente_id UUID PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  genero VARCHAR(20) NOT NULL,
+  edad INT NOT NULL,
+  identificacion VARCHAR(40) NOT NULL UNIQUE,
+  direccion VARCHAR(200) NOT NULL,
+  telefono VARCHAR(40) NOT NULL,
+  contrasena VARCHAR(120) NOT NULL,
+  estado BOOLEAN NOT NULL,
+  version BIGINT NOT NULL DEFAULT 0
+);

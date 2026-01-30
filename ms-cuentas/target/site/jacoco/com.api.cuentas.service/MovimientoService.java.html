@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovimientoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ms-cuentas</a> &gt; <a href="index.source.html" class="el_package">com.api.cuentas.service</a> &gt; <span class="el_source">MovimientoService.java</span></div><h1>MovimientoService.java</h1><pre class="source lang-java linenums">package com.api.cuentas.service;
+
+import com.api.cuentas.domain.Cuenta;
+import com.api.cuentas.domain.Movimiento;
+import com.api.cuentas.domain.TipoCuenta;
+import com.api.cuentas.domain.TipoMovimiento;
+import com.api.cuentas.exception.CuentaNoDisponibleException;
+import com.api.cuentas.exception.NotFoundException;
+import com.api.cuentas.exception.SaldoNoDisponibleException;
+import com.api.cuentas.repository.CuentaRepository;
+import com.api.cuentas.repository.MovimientoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
+
+import static com.api.cuentas.util.Constants.*;
+
+@Service
+public class MovimientoService {
+
+  private final CuentaRepository cuentaRepo;
+  private final MovimientoRepository movRepo;
+
+
+<span class="fc" id="L29">  public MovimientoService(CuentaRepository cuentaRepo, MovimientoRepository movRepo) {</span>
+<span class="fc" id="L30">    this.cuentaRepo = cuentaRepo;</span>
+<span class="fc" id="L31">    this.movRepo = movRepo;</span>
+<span class="fc" id="L32">  }</span>
+
+  /** registrar movimientos, actualizar saldo y validar saldo no disponible. */
+  @Transactional
+  public Movimiento registrarMovimiento(LocalDate fecha, String numeroCuenta, String tipoMovimiento, BigDecimal valor) {
+<span class="fc" id="L37">    Cuenta cuenta = cuentaRepo.findByNumeroCuentaForUpdate(numeroCuenta)</span>
+<span class="pc" id="L38">        .orElseThrow(() -&gt; new NotFoundException(ACCOUNT_NOT_FOUND + numeroCuenta));</span>
+
+<span class="fc" id="L40">    BigDecimal saldoActual = cuenta.getSaldoActual();</span>
+<span class="fc" id="L41">    BigDecimal nuevoSaldo = saldoActual.add(valor);</span>
+<span class="fc" id="L42">    Boolean estado = cuenta.getEstado();</span>
+
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">    if (estado.equals(false)){</span>
+<span class="nc" id="L45">      throw new CuentaNoDisponibleException(ACCOUNT_NOT_AVAILABLE);</span>
+    }
+  //CUENTA TIPO AHORRO NO PUEDE TENER SALDO NEGATIVO, SOLO CORRIENTE
+<span class="pc bpc" id="L48" title="5 of 6 branches missed.">    if (tipoMovimiento.equals(WITHDRAW) &amp;&amp; cuenta.getTipoCuenta().equals(TipoCuenta.AHORRO) &amp;&amp; (saldoActual.compareTo(BigDecimal.ZERO) &lt;= 0)) {</span>
+<span class="nc" id="L49">      throw new SaldoNoDisponibleException(BALANCE_NOT_AVAILABLE);</span>
+    }
+
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">    if (tipoMovimiento.equals(WITHDRAW)){</span>
+<span class="nc" id="L53">      nuevoSaldo = saldoActual.subtract(valor);</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">    }else if (tipoMovimiento.equals(DEPOSIT)) {</span>
+<span class="fc" id="L55">      nuevoSaldo = saldoActual.add(valor);</span>
+    }
+
+<span class="fc" id="L58">    Movimiento mov = new Movimiento(null, fecha, Enum.valueOf(TipoMovimiento.class, tipoMovimiento), valor, nuevoSaldo, numeroCuenta);</span>
+<span class="fc" id="L59">    Movimiento saved = movRepo.save(mov);</span>
+
+<span class="fc" id="L61">    cuenta.setSaldoActual(nuevoSaldo);</span>
+<span class="fc" id="L62">    cuentaRepo.save(cuenta);</span>
+
+<span class="fc" id="L64">    return saved;</span>
+  }
+
+  public Movimiento get(UUID id) {
+<span class="nc" id="L68">    return movRepo.findById(id).orElseThrow(() -&gt; new NotFoundException(TRANSACTION_NOT_FOUND + id));</span>
+  }
+
+  public List&lt;Movimiento&gt; list() {
+<span class="nc" id="L72">    return movRepo.findAll();</span>
+  }
+
+  /** CRUD completo: actualizar movimiento y recalcular saldo de cuenta. */
+  @Transactional
+  public Movimiento update(UUID movimientoId, LocalDate fecha, String tipoMovimiento, BigDecimal valor) {
+<span class="nc" id="L78">    Movimiento current = get(movimientoId);</span>
+<span class="nc" id="L79">    current.setFecha(fecha);</span>
+<span class="nc" id="L80">    current.setTipoMovimiento(Enum.valueOf(TipoMovimiento.class, tipoMovimiento));</span>
+<span class="nc" id="L81">    current.setValor(valor);</span>
+<span class="nc" id="L82">    movRepo.save(current);</span>
+
+<span class="nc" id="L84">    recalculateCuentaSaldo(current.getNumeroCuenta());</span>
+<span class="nc" id="L85">    return movRepo.findById(movimientoId).orElseThrow();</span>
+  }
+
+  @Transactional
+  public void delete(UUID movimientoId) {
+<span class="nc" id="L90">    Movimiento current = get(movimientoId);</span>
+<span class="nc" id="L91">    String numeroCuenta = current.getNumeroCuenta();</span>
+<span class="nc" id="L92">    movRepo.delete(current);</span>
+<span class="nc" id="L93">    recalculateCuentaSaldo(numeroCuenta);</span>
+<span class="nc" id="L94">  }</span>
+
+  public List&lt;Movimiento&gt; listByCuentaAndRango(String numeroCuenta, LocalDate desde, LocalDate hasta) {
+<span class="nc" id="L97">    return movRepo.findByNumeroCuentaAndFechaBetweenOrderByFechaAscMovimientoIdAsc(numeroCuenta, desde, hasta);</span>
+  }
+
+  /** Recalcula saldoActual y el saldo por movimiento, partiendo de saldoInicial. */
+  private void recalculateCuentaSaldo(String numeroCuenta) {
+<span class="nc" id="L102">    Cuenta cuenta = cuentaRepo.findByNumeroCuentaForUpdate(numeroCuenta)</span>
+<span class="nc" id="L103">        .orElseThrow(() -&gt; new NotFoundException(ACCOUNT_NOT_FOUND + numeroCuenta));</span>
+
+<span class="nc" id="L105">    BigDecimal saldo = cuenta.getSaldoInicial();</span>
+<span class="nc" id="L106">    List&lt;Movimiento&gt; movimientos = movRepo.findByNumeroCuentaOrderByFechaAscMovimientoIdAsc(numeroCuenta);</span>
+
+<span class="nc bnc" id="L108" title="All 2 branches missed.">    for (Movimiento m : movimientos) {</span>
+<span class="nc" id="L109">      saldo = saldo.add(m.getValor());</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">      if (saldo.compareTo(BigDecimal.ZERO) &lt; 0) {</span>
+<span class="nc" id="L111">        throw new SaldoNoDisponibleException(BALANCE_NOT_AVAILABLE);</span>
+      }
+<span class="nc" id="L113">      m.setSaldo(saldo);</span>
+<span class="nc" id="L114">    }</span>
+<span class="nc" id="L115">    movRepo.saveAll(movimientos);</span>
+
+<span class="nc" id="L117">    cuenta.setSaldoActual(saldo);</span>
+<span class="nc" id="L118">    cuentaRepo.save(cuenta);</span>
+<span class="nc" id="L119">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
